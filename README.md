@@ -1,30 +1,30 @@
 # Companion Core
 
-> **Zero-dependency, local-first multi-persona AI companion & self-learning kernel** built on **Node.js 24 ESM** + built-in **`node:sqlite` (WAL + CJK FTS5)** + vanilla Web UI.
+> [!IMPORTANT]
+> **重要说明 / Disclaimer (Inspiration & Architecture Reference Only)**
 >
-> **零外部依赖、本地优先的多人格 AI 伴侣与自演化内核** —— 基于 Node 24 原生 ESM + `node:sqlite`（WAL + 中文 2-gram FTS5）+ 原生单页控制台，无任何预置硬编码角色，开箱即可从零创建你自己的独立 AI 人格。
+> 由于原系统的部分模块在设计上强依赖于特定角色的专属职责与身份分工，在开源脱敏并剥离这些具体角色信息后，会导致部分系统模块之间的接线与完整业务闭环出现较大问题。**本仓库目前的源码非常粗糙，仅用于提供架构思路与灵感参考，不建议直接当作开箱即用的生产系统部署。**
+>
+> Some modules in the original private system were tightly coupled to specific personas' dedicated roles and identities. After stripping all persona-specific details for open-source release, wiring across several modules is intentionally incomplete or broken. **The current source code is rough and provided strictly for architectural inspiration and reference.**
+
+> **架构思路与设计理念文档 / Architecture & Design Docs (Chinese)**：
+> - [00 · 文档总览与项目说明](./docs/00-开源文档总览与项目介绍.md)
+> - [01 · 自主性架构：目标驱动、自唤醒与大脑主观意识连续性](./docs/01-自主性架构：目标驱动、自唤醒与大脑主观意识连续性.md)
+> - [02 · 主小脑分离架构：让大脑把握主控权，同时摆脱超长上下文泥潭](./docs/02-主小脑分离架构：让大脑把握主控权，同时摆脱超长上下文泥潭.md)
+> - [03 · 自主学习的毛坯与开放难题：如何让 AI 自己制定反馈标准](./docs/03-自主学习的毛坯与开放难题：如何让 AI 自己制定反馈标准.md)
+> - [04 · 安全边界与零依赖哲学：为什么隐私和刹车片必须写死在代码里](./docs/04-安全边界与零依赖哲学：为什么隐私和刹车片必须写死在代码里.md)
 
 ---
 
 ## System Architecture / 系统架构图
 
-> Interactive high-res SVG/PNG exporter: open [`docs/architecture.html`](./docs/architecture.html) in any browser. Full breakdown: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+![Companion Core 全局分层架构图](./docs/Companion-Core-全局分层架构图.png)
 
-```mermaid
-flowchart TB
-  UI["Web Console / REST API (/v1/*)"] --> AUTH["auth.mjs · authorizeRequest"]
-  EXT["External / Public Channels"] -. "Hard-stripped:<br/>no ownerBond / foreman / system_arch" .-> ASM
-  AUTH --> ASM["assembler.mjs · Two-Stage Context Assembler"]
-  ASM --> N1["N1 Primary Brain (chat-engine.mjs)"]
-  N1 <--> CERE["Signal 1 (Sync): ask_cerebellum (N2)<br/>Memory · KB · Skills · Goals · Rhythm · Board"]
-  N1 --> FORE["Signal 2 (Async): dispatch_foreman<br/>owner_vip vs autonomous · Owner Checkpoints"]
-  N1 --> GATE["outbound-gate.mjs · 0ms Safety Gate"]
-  GATE -. "Violations -> Reflexion" .-> LEARN["Four-in-One Non-Parametric Learning<br/>Reflexion · A-MEM · Brier Hypotheses · Sleep Deferral"]
-  FORE --> RISK["autonomy-gates.mjs (T1/T2/T3) + model-router.mjs (60/80/100% Quota)"]
-  CERE <--> DB[("node:sqlite WAL + CJK 2-Gram FTS5<br/>+ One-Way Intimate / Kept Whisper Isolation")]
-  LEARN <--> DB
-  RISK <--> DB
-```
+![目标驱动与自主唤醒结构图](./docs/Companion-Core-目标驱动与自主唤醒结构图.png)
+
+![目标驱动与自学习飞轮](./docs/Companion-Core-目标驱动与自学习飞轮.png)
+
+> Interactive SVG/PNG viewer: [`docs/architecture.html`](./docs/architecture.html) · Mermaid spec: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
 
 ---
 
@@ -54,18 +54,6 @@ flowchart TB
    - Deterministic **T1 / T2 / T3** risk classifier with constitutional locked paths (`db.mjs`, `auth.mjs`, `outbound-gate.mjs`, `autonomy-gates.mjs`, `assembler.mjs`) forced to `NEEDS_OWNER`, plus canary rollback hook.
 8. **Zero-Token Model Router & Quota Pacer (`src/model-router.mjs`, `src/wakeup-rhythm.mjs`)**
    - Pure-math exploration quota ladder (`60%` stretch peak intervals 2x / `80%` pause peak non-urgent / `100%` halt autonomous; `owner_vip` exempt) + expiry-aware daily pacing + peak/valley rhythm & H3a wake ledger.
-
----
-
-## Quick Start / 快速开始
-
-**Requirements**: Node.js `>= 24.0.0` (zero `npm install` needed).
-
-```bash
-cp .env.example .env   # Add your OpenAI-compatible API key
-npm start              # Open http://127.0.0.1:18890 and create your first persona from scratch
-npm test               # Run full test suite + automated zero-privacy audit
-```
 
 ---
 

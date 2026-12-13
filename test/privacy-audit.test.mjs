@@ -19,7 +19,11 @@ function walkFiles(dir) {
 
 // Construct forbidden legacy/personal patterns via char codes so this test file itself stays clean.
 const FORBIDDEN_PATTERNS = [
-  { label: 'legacy_persona_cn', re: new RegExp('[\u59ec\u67a2\u5ff5\u66dc]') },
+  {
+    label: 'legacy_persona_cn',
+    // Block legacy persona single chars while allowing ordinary Chinese words containing the 3rd char (概念/观念/信念/念头/纪念/理念)
+    re: new RegExp('[\u59ec\u67a2\u66dc]|(?<![\u6982\u89c2\u4fe1\u7eaa\u7406\u6000\u60f3\u6267])\u5ff5(?![\u5934])'),
+  },
   { label: 'legacy_brand_cn', re: new RegExp('\u543e\u5bb6') },
   { label: 'legacy_brand_en', re: new RegExp('wujia', 'i') },
   { label: 'personal_home_path', re: new RegExp('Users[\\\\/]mwu' + '62665', 'i') },
