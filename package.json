@@ -1,0 +1,33 @@
+{
+  "name": "companion-core",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency local multi-persona AI companion kernel built on Node 24 ESM + node:sqlite (WAL + FTS5), featuring N1/N2 brain-cerebellum split, autonomous wakeup rhythm, tiered knowledge base, diary & whispers, and strict privacy isolation.",
+  "license": "MIT",
+  "author": "mwu62665",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mwu62665/companion-core.git"
+  },
+  "homepage": "https://github.com/mwu62665/companion-core#readme",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "companion-core": "./src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs start",
+    "stats": "node src/cli.mjs stats",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "companion",
+    "multi-persona",
+    "sqlite",
+    "zero-dependency",
+    "autonomous-agent",
+    "node24"
+  ]
+}

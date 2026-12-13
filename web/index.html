@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Companion Core — Multi-Persona AI Kernel</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">Companion Core</div>
+          <div class="brand-sub" id="rhythmBadge">Loading...</div>
+        </div>
+      </div>
+
+      <div class="section-label">
+        <span>Personas</span>
+        <button class="btn-mini" id="btnNewPersona">+ New</button>
+      </div>
+      <div id="personaList" class="persona-list"></div>
+
+      <div class="section-label">Workspace</div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="chat">Chat &amp; Rooms</button>
+        <button class="nav-btn" data-tab="personas">Persona Studio</button>
+        <button class="nav-btn" data-tab="goals">Goals &amp; Methodology</button>
+        <button class="nav-btn" data-tab="learning">Learning &amp; Foreman</button>
+        <button class="nav-btn" data-tab="knowledge">Knowledge &amp; Diary</button>
+        <button class="nav-btn" data-tab="schedules">Wakeup &amp; Rhythm</button>
+        <button class="nav-btn" data-tab="board">Collab Board</button>
+      </nav>
+
+      <div class="sidebar-footer" id="statusFooter">Node 24 · SQLite WAL</div>
+    </aside>
+
+    <main class="main">
+      <div id="banner" class="banner hidden"></div>
+
+      <!-- TAB: CHAT -->
+      <section class="tab active" id="tab-chat">
+        <header class="tab-header">
+          <div>
+            <h1 id="chatPersonaTitle">No Persona Selected</h1>
+            <p class="muted" id="chatPersonaSub">Create your first persona to start a conversation.</p>
+          </div>
+          <div class="controls">
+            <select id="chatScope">
+              <option value="daily">Daily Room (shared memory)</option>
+              <option value="intimate">Intimate Room (strict one-way isolation)</option>
+            </select>
+          </div>
+        </header>
+        <div id="chatLog" class="chat-log"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Type a message..." autocomplete="off" />
+          <button type="submit" class="btn-primary">Send</button>
+        </form>
+      </section>
+
+      <!-- TAB: PERSONA STUDIO -->
+      <section class="tab" id="tab-personas">
+        <header class="tab-header">
+          <div>
+            <h1>Persona Studio</h1>
+            <p class="muted">Build independent personas from scratch. Nothing is pre-hardcoded.</p>
+          </div>
+          <div class="controls" id="templateButtons"></div>
+        </header>
+        <form id="personaForm" class="card form-grid">
+          <label>Persona ID (slug)
+            <input name="id" placeholder="e.g. nova" required />
+          </label>
+          <label>Display Name
+            <input name="displayName" placeholder="e.g. Nova" required />
+          </label>
+          <label>Role Title
+            <input name="roleTitle" placeholder="e.g. Research Partner" />
+          </label>
+          <label>Avatar Emoji
+            <input name="avatarEmoji" value="✨" />
+          </label>
+          <label class="span-2">Short Bio
+            <input name="bio" placeholder="One-line description" />
+          </label>
+          <label class="span-2">Core Identity (Soul / System Grounding)
+            <textarea name="coreIdentity" rows="4" placeholder="Define who this persona is, their worldview, and boundaries..."></textarea>
+          </label>
+          <label class="span-2">Speaking Style
+            <textarea name="speakingStyle" rows="2" placeholder="Tone, cadence, things to avoid..."></textarea>
+          </label>
+          <label class="span-2">Values (one per line)
+            <textarea name="values" rows="3" placeholder="Honesty over flattery&#10;Respect privacy"></textarea>
+          </label>
+          <label class="span-2">Working Methodology
+            <textarea name="methodology" rows="3" placeholder="How this persona plans, reflects, and executes tasks..."></textarea>
+          </label>
+          <div class="span-2 form-actions">
+            <button type="submit" class="btn-primary">Create Persona</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB: GOALS & METHODOLOGY -->
+      <section class="tab" id="tab-goals">
+        <header class="tab-header">
+          <div>
+            <h1>Goal-Driven Living Plan &amp; Versioned Methodology</h1>
+            <p class="muted">Track daily/short-term/long-term goals with acceptance criteria, and evolve methodology with review &amp; rollback.</p>
+          </div>
+        </header>
+        <div class="two-col">
+          <div class="card">
+            <h3>Active Goals (Living Plan)</h3>
+            <form id="goalForm" class="stack">
+              <select name="horizon">
+                <option value="daily">Daily Goal</option>
+                <option value="short_term">Short-Term Goal</option>
+                <option value="long_term">Long-Term Direction</option>
+              </select>
+              <input name="title" placeholder="Concrete goal title" required />
+              <input name="acceptanceCriteria" placeholder="Objective acceptance criteria (done when...)" />
+              <input name="stopLoss" placeholder="Stop-loss / failure boundary (optional)" />
+              <button type="submit" class="btn-primary">Add Goal</button>
+            </form>
+            <div id="goalList" class="item-list"></div>
+          </div>
+          <div class="card">
+            <h3 id="methHeading">Methodology (v1)</h3>
+            <div id="methCurrent" class="item muted small">Select a persona to inspect methodology.</div>
+            <form id="methForm" class="stack" style="margin-top:12px;">
+              <textarea name="content" rows="4" placeholder="Propose an upgraded methodology revision..." required></textarea>
+              <input name="reason" placeholder="Reason / evidence from recent reflection" />
+              <button type="submit" class="btn-primary">Propose New Version</button>
+            </form>
+            <div id="methRevisions" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: LEARNING & FOREMAN -->
+      <section class="tab" id="tab-learning">
+        <header class="tab-header">
+          <div>
+            <h1>Self-Learning, Calibration &amp; Foreman Tasks</h1>
+            <p class="muted" id="learningSummary">Reflexion mistakes, Brier-scored hypotheses, async Foreman checkpoints, skills &amp; quota.</p>
+          </div>
+        </header>
+        <div class="two-col">
+          <div class="card">
+            <h3>Foreman Async Tasks &amp; Owner Checkpoints</h3>
+            <form id="taskForm" class="stack">
+              <input name="title" placeholder="Background task title" required />
+              <select name="mode">
+                <option value="business">Business mode (sandboxed)</option>
+                <option value="system_evo">System Evo mode (T1/T2/T3 guarded)</option>
+              </select>
+              <textarea name="instruction" rows="2" placeholder="Task instructions..." required></textarea>
+              <button type="submit" class="btn-primary">Queue Task</button>
+            </form>
+            <div id="taskList" class="item-list"></div>
+          </div>
+          <div class="card">
+            <h3>Hypotheses (Brier Calibration) &amp; Reflexion</h3>
+            <form id="hypForm" class="stack">
+              <input name="statement" placeholder="Falsifiable prediction / hypothesis" required />
+              <input name="predictedProb" type="number" step="0.05" min="0.05" max="0.95" value="0.7" />
+              <button type="submit" class="btn-primary">Log Hypothesis</button>
+            </form>
+            <div id="hypList" class="item-list"></div>
+            <h3 style="margin-top:16px;">Reflexion Mistake Ledger</h3>
+            <div id="reflexionList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: KNOWLEDGE & DIARY -->
+      <section class="tab" id="tab-knowledge">
+        <header class="tab-header">
+          <div>
+            <h1>Three-Tier Knowledge &amp; Diary</h1>
+            <p class="muted">Shared / Domain / Personal knowledge + owner-visible diaries &amp; shared whispers.</p>
+          </div>
+        </header>
+        <div class="two-col">
+          <div class="card">
+            <h3>Add Knowledge Entry</h3>
+            <form id="kbForm" class="stack">
+              <select name="layer">
+                <option value="personal">Personal (active persona)</option>
+                <option value="domain">Domain (playbook)</option>
+                <option value="shared">Shared (all personas)</option>
+              </select>
+              <input name="title" placeholder="Title" required />
+              <textarea name="content" rows="3" placeholder="Verified fact, rule, or note..." required></textarea>
+              <button type="submit" class="btn-primary">Save Knowledge</button>
+            </form>
+            <div id="kbList" class="item-list"></div>
+          </div>
+          <div class="card">
+            <h3>Diary &amp; Shared Whispers</h3>
+            <p class="muted small">Private <code>kept</code> whispers are never shown here until the persona shares them.</p>
+            <div id="diaryList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SCHEDULES -->
+      <section class="tab" id="tab-schedules">
+        <header class="tab-header">
+          <div>
+            <h1>Autonomous Wakeup &amp; Rhythm</h1>
+            <p class="muted">Peak/valley windows, daily wakeup budgets, and active alarms.</p>
+          </div>
+        </header>
+        <div class="two-col">
+          <div class="card">
+            <h3>Create Schedule</h3>
+            <form id="schedForm" class="stack">
+              <input name="title" placeholder="Alarm title (e.g. Nightly reflection)" required />
+              <select name="kind">
+                <option value="once">One-shot</option>
+                <option value="recurring">Recurring</option>
+              </select>
+              <input name="delayMinutes" type="number" min="10" value="30" placeholder="Delay / interval minutes" />
+              <textarea name="wakeNote" rows="2" placeholder="Instruction injected when waking up..."></textarea>
+              <button type="submit" class="btn-primary">Schedule Wakeup</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Active Schedules</h3>
+            <div id="schedList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: COLLAB BOARD -->
+      <section class="tab" id="tab-board">
+        <header class="tab-header">
+          <div>
+            <h1>Collaboration Board</h1>
+            <p class="muted">Cross-persona notes and @owner action items.</p>
+          </div>
+        </header>
+        <div class="two-col">
+          <div class="card">
+            <h3>Post Note</h3>
+            <form id="boardForm" class="stack">
+              <input name="targetId" value="all" placeholder="Target persona id, 'all', or 'owner'" />
+              <input name="topic" placeholder="Topic" />
+              <textarea name="content" rows="3" placeholder="Message or handoff request..." required></textarea>
+              <button type="submit" class="btn-primary">Post to Board</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Open Notes</h3>
+            <div id="boardList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>
