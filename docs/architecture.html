@@ -78,7 +78,8 @@
     </div>
     <div class="toolbar">
       <button class="active" id="btnOverview">① 全局分层架构图</button>
-      <button id="btnFlywheel">② 目标驱动与自学习飞轮</button>
+      <button id="btnAutonomy">② 目标驱动与自主唤醒</button>
+      <button id="btnFlywheel">③ 自学习闭环飞轮</button>
       <button class="primary" id="btnPng">导出高清 PNG (2x)</button>
       <button id="btnSvg">导出矢量 SVG</button>
     </div>
@@ -293,7 +294,156 @@
         <path d="M 1129 694 L 1129 720 L 1069 720 L 1069 774" fill="none" stroke="#f78166" stroke-width="1.5" marker-end="url(#arrowWarn)"/>
       </svg>
 
-      <!-- VIEW 2: GOAL-DRIVEN & SELF-LEARNING FLYWHEEL -->
+      <!-- VIEW 2: GOAL-DRIVEN AUTONOMY & SELF-SCHEDULING -->
+      <svg id="svg-autonomy" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 860" width="1320" height="860">
+        <defs>
+          <linearGradient id="bgGrad3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0d1320"/>
+            <stop offset="100%" stop-color="#111b2e"/>
+          </linearGradient>
+          <marker id="aBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6cb6ff"/>
+          </marker>
+          <marker id="aGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#56d364"/>
+          </marker>
+          <marker id="aCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#39c5cf"/>
+          </marker>
+          <marker id="aGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+          </marker>
+          <marker id="aRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f78166"/>
+          </marker>
+        </defs>
+
+        <rect width="1320" height="860" rx="14" fill="url(#bgGrad3)"/>
+
+        <!-- Title -->
+        <text x="40" y="42" fill="#f0f6fc" font-size="22" font-weight="700">目标驱动与自主唤醒结构图（Goal-Driven Autonomy &amp; Self-Scheduling）</text>
+        <text x="40" y="64" fill="#8ea0bc" font-size="13">从「被动问答」走向「有长期方向、会自己拆每日计划、按峰谷节律主动醒来推进并自省」的完整自主架构</text>
+
+        <!-- TIER 1: Living Plan Goal Tree -->
+        <rect x="30" y="86" width="1260" height="156" rx="12" fill="#131c2e" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="48" y="110" fill="#79c0ff" font-size="13" font-weight="700">1. 目标树（Living Plan）— 所有自主行为的唯一源头（src/goal-methodology-engine.mjs）</text>
+
+        <rect x="48" y="124" width="330" height="102" rx="10" fill="#1a2740" stroke="#58a6ff"/>
+        <text x="213" y="148" text-anchor="middle" fill="#79c0ff" font-size="14" font-weight="700">长期方向（Long-Term）</text>
+        <text x="64" y="172" fill="#d0ddf0" font-size="11.5">• 锚定人格身份与核心领域定位</text>
+        <text x="64" y="192" fill="#d0ddf0" font-size="11.5">• 配合生效中的方法论（v1 → v2 → v3）</text>
+        <text x="64" y="212" fill="#9fb3ce" font-size="11">• 仅高门槛修改，防止方向漂移</text>
+
+        <rect x="424" y="124" width="340" height="102" rx="10" fill="#162d38" stroke="#39c5cf"/>
+        <text x="594" y="148" text-anchor="middle" fill="#76e3ea" font-size="14" font-weight="700">短期项目目标（Short-Term）</text>
+        <text x="440" y="172" fill="#d3f3f6" font-size="11.5">• 跨多日推进的阶段性里程碑</text>
+        <text x="440" y="192" fill="#d3f3f6" font-size="11.5">• 记录依赖项、协作对象与当前进度 %</text>
+        <text x="440" y="212" fill="#9bdce2" font-size="11">• 未完成自动滚动进入次日规划</text>
+
+        <rect x="810" y="124" width="460" height="102" rx="10" fill="#182f27" stroke="#3fb950" stroke-width="1.8"/>
+        <text x="1040" y="148" text-anchor="middle" fill="#7ee787" font-size="14" font-weight="700">今日执行目标（Daily · 严格 1~3 条硬目标）</text>
+        <text x="826" y="172" fill="#d0f5d8" font-size="11.5">• 强制字段：具体动作 + 客观验收标准（acceptanceCriteria）</text>
+        <text x="826" y="192" fill="#d0f5d8" font-size="11.5">• 强制字段：失败止损线（stopLoss）+ 进度（0~100%）</text>
+        <text x="826" y="212" fill="#a2d9af" font-size="11">• 拒绝“研究一下/观察一下”等空泛目标，每个目标绑定唤醒闹钟</text>
+
+        <line x1="378" y1="175" x2="422" y2="175" stroke="#6cb6ff" stroke-width="1.8" marker-end="url(#aBlue)"/>
+        <line x1="764" y1="175" x2="808" y2="175" stroke="#39c5cf" stroke-width="1.8" marker-end="url(#aCyan)"/>
+
+        <!-- TIER 2: Left (Daily Self-Scheduling Anchors) & Right (Goal-Bound Wakeup Triggers) -->
+        <!-- Left Box -->
+        <rect x="30" y="272" width="600" height="278" rx="12" fill="#131c2e" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="48" y="296" fill="#79c0ff" font-size="13" font-weight="700">2. 自己定日程：无竞态日级双锚点（Daily Self-Scheduling）</text>
+
+        <rect x="48" y="312" width="564" height="96" rx="10" fill="#1a2942" stroke="#58a6ff" stroke-width="1.6"/>
+        <text x="64" y="335" fill="#79c0ff" font-size="13.5" font-weight="700">00:00 每日规划锚点（多角色错峰 · 24h 防睡死兜底地板）</text>
+        <text x="64" y="357" fill="#d0ddf0" font-size="11.5">• 读取：生效方法论 vN + 昨晚 22:30 复盘 + 审阅回流 + 谷时窗口配置</text>
+        <text x="64" y="377" fill="#d0ddf0" font-size="11.5">• 产出：自主定出今日 1~3 个硬目标 → 调 manage_schedule 排定全天闹钟</text>
+        <text x="64" y="396" fill="#9fb3ce" font-size="11">• 策略：不挑时段的幕后重活尽量排进谷时，即时协作放峰时（不做一刀切）</text>
+
+        <rect x="48" y="424" width="564" height="110" rx="10" fill="#2c2419" stroke="#d29922" stroke-width="1.6"/>
+        <text x="64" y="447" fill="#f2cc60" font-size="13.5" font-weight="700">22:30 晚间复盘锚点 + 深夜睡前巩固（Anti-Interrupt）</text>
+        <text x="64" y="469" fill="#f3e5c3" font-size="11.5">• 对照今日目标达成率 + H3a 唤醒产出率 + 错题本 → 输出精炼复盘卡</text>
+        <text x="64" y="489" fill="#f3e5c3" font-size="11.5">• 若发现流程瓶颈，顺手发起方法论 vN→vN+1 提案（审阅后次日生效）</text>
+        <text x="64" y="509" fill="#e0c88b" font-size="11.5">• 睡前巩固防打断：若到点时主人正在聊天，自动写入顺延账本推迟执行</text>
+        <text x="64" y="526" fill="#d4b872" font-size="10.5">  → 保证日级闭环丝滑衔接，绝不在对话中途粗暴打断主人</text>
+
+        <!-- Right Box -->
+        <rect x="660" y="272" width="630" height="278" rx="12" fill="#131c2e" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="678" y="296" fill="#7ee787" font-size="13" font-weight="700">3. 自己定唤醒：目标绑定闹钟与多源触发（src/wakeup-rhythm.mjs）</text>
+
+        <rect x="678" y="312" width="286" height="148" rx="10" fill="#182f27" stroke="#3fb950"/>
+        <text x="821" y="335" text-anchor="middle" fill="#7ee787" font-size="13" font-weight="700">自主闹钟（manage_schedule）</text>
+        <text x="692" y="358" fill="#d0f5d8" font-size="11.5">• 支持单次预约（once）与周期（recurring）</text>
+        <text x="692" y="379" fill="#d0f5d8" font-size="11.5">• 强制携带：goalId + intentId + wake_note</text>
+        <text x="692" y="400" fill="#d0f5d8" font-size="11.5">• 60 秒调度循环检查到期任务</text>
+        <text x="692" y="421" fill="#a2d9af" font-size="11">• 醒来前先推进/关闭状态防崩溃死循环</text>
+        <text x="692" y="442" fill="#a2d9af" font-size="11">• 唤醒上下文自动注入最近 3 次产出记录</text>
+
+        <rect x="984" y="312" width="288" height="148" rx="10" fill="#241e3a" stroke="#a371f7"/>
+        <text x="1128" y="335" text-anchor="middle" fill="#d2a8ff" font-size="13" font-weight="700">事件秒醒 &amp; 协作唤醒（0-Token）</text>
+        <text x="998" y="358" fill="#dfd0f7" font-size="11.5">• 共享协作板 @自己 / 紧急求助工单</text>
+        <text x="998" y="379" fill="#dfd0f7" font-size="11.5">• 人工断点 awaiting_owner_input 恢复</text>
+        <text x="998" y="400" fill="#dfd0f7" font-size="11.5">• 方法论审阅单回流生效通知</text>
+        <text x="998" y="421" fill="#c5b0ea" font-size="11">• 站内协作 1~2 分钟内即时响应</text>
+        <text x="998" y="442" fill="#c5b0ea" font-size="11">• 外部只读条件事件（0-Token 预筛）</text>
+
+        <rect x="678" y="476" width="594" height="58" rx="9" fill="#1a263b" stroke="#58a6ff"/>
+        <text x="975" y="499" text-anchor="middle" fill="#a5d6ff" font-size="12.5" font-weight="700">唤醒执行回合（channel='wakeup' · N1 主脑 5 跳深度工作）</text>
+        <text x="975" y="520" text-anchor="middle" fill="#c9d6e8" font-size="11">读活计划与上次账本 → 调小脑/派包工头推进目标 → 更新进度/记日记/设下一次闹钟 → 结算本次唤醒产出</text>
+
+        <!-- Tier 1 -> Tier 2 arrows in corridor y=256 (land cleanly on container top edges, zero text overlap) -->
+        <path d="M 1040 226 L 1040 256 L 540 256 L 540 270" fill="none" stroke="#56d364" stroke-width="1.6" marker-end="url(#aGreen)"/>
+        <path d="M 1040 256 L 1040 270" fill="none" stroke="#56d364" stroke-width="1.6" marker-end="url(#aGreen)"/>
+        <!-- 00:00 Planning -> Manage Schedule -->
+        <path d="M 612 360 L 676 360" fill="none" stroke="#6cb6ff" stroke-width="1.8" marker-end="url(#aBlue)"/>
+        <!-- Alarms & Events -> Wakeup Execution -->
+        <line x1="821" y1="460" x2="821" y2="474" stroke="#56d364" stroke-width="1.6" marker-end="url(#aGreen)"/>
+        <line x1="1128" y1="460" x2="1128" y2="474" stroke="#a371f7" stroke-width="1.6" marker-end="url(#aBlue)"/>
+
+        <!-- TIER 3: Peak/Valley Rhythm, Guardrails & H3a Wake Ledger -->
+        <rect x="30" y="582" width="1260" height="248" rx="12" fill="#101a28" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="48" y="606" fill="#ffa198" font-size="13" font-weight="700">4. 峰谷节律、四道安全防空转护栏与 H3a 产出账本闭环（Guardrails &amp; Telemetry Feedback）</text>
+
+        <!-- Card 4A: Peak/Valley & Quiet Window -->
+        <rect x="48" y="622" width="385" height="190" rx="10" fill="#162235" stroke="#39c5cf"/>
+        <text x="240" y="646" text-anchor="middle" fill="#76e3ea" font-size="13.5" font-weight="700">峰谷时间窗 &amp; 夜间静默护栏</text>
+        <text x="64" y="672" fill="#d3f3f6" font-size="11.5">• 谷时窗口（默认 00:30 ~ 08:30，支持热改）</text>
+        <text x="64" y="693" fill="#9bdce2" font-size="11">  → 适合深度研究、整理知识、反思巩固（高预算 12次/日）</text>
+        <text x="64" y="718" fill="#d3f3f6" font-size="11.5">• 峰时窗口（默认 08:30 ~ 00:30）</text>
+        <text x="64" y="739" fill="#9bdce2" font-size="11">  → 面向主人与即时协作（克制预算 6次/日）</text>
+        <text x="64" y="764" fill="#ffa198" font-size="11.5">• 夜间静默窗（默认 01:00 ~ 08:00）</text>
+        <text x="64" y="785" fill="#f3c5c2" font-size="11">  → 允许谷时安静干幕后重活，严禁发私聊打扰主人睡觉</text>
+
+        <!-- Card 4B: 4 Anti-Runaway Guardrails -->
+        <rect x="454" y="622" width="405" height="190" rx="10" fill="#2a1921" stroke="#f85149"/>
+        <text x="656" y="646" text-anchor="middle" fill="#ffa198" font-size="13.5" font-weight="700">四道防空转 / 防烧钱硬护栏</text>
+        <text x="470" y="672" fill="#f3c5c2" font-size="11.5">1. 最小间隔锁：单次/周期闹钟间隔强制 ≥ 10 分钟</text>
+        <text x="470" y="696" fill="#f3c5c2" font-size="11.5">2. 峰谷日预算：超峰/谷日上限自动跳过记 skipped_budget</text>
+        <text x="470" y="720" fill="#f3c5c2" font-size="11.5">3. 急单与 VIP 豁免：priority='urgent' 与主人对话永不限流</text>
+        <text x="470" y="744" fill="#f3c5c2" font-size="11.5">4. 探索配额联动（0-Token 精算）：</text>
+        <text x="470" y="766" fill="#e2a5a0" font-size="11">   • ≥60%：峰时非急单间隔拉长 2 倍（谷时正常）</text>
+        <text x="470" y="786" fill="#e2a5a0" font-size="11">   • ≥80%：暂停峰时非急单；100% 停非急自主探索</text>
+
+        <!-- Card 4C: H3a Wake Ledger Feedback Loop -->
+        <rect x="880" y="622" width="392" height="190" rx="10" fill="#1a263b" stroke="#f2cc60" stroke-width="1.6"/>
+        <text x="1076" y="646" text-anchor="middle" fill="#f2cc60" font-size="13.5" font-weight="700">H3a 唤醒产出账本 &amp; 闭环回流</text>
+        <text x="896" y="672" fill="#f3e5c3" font-size="11.5">• 每次唤醒自动记入环形账本（每角色保留 200 条）</text>
+        <text x="896" y="696" fill="#f3e5c3" font-size="11.5">• 确定性产出判定（防刷日记凑数）：</text>
+        <text x="896" y="718" fill="#d0ddf0" font-size="11">  - 知识写入/推进目标/发协作板 = 1.0 权重</text>
+        <text x="896" y="738" fill="#d0ddf0" font-size="11">  - 写日记/悄悄话/改闹钟 = 0.5 权重（≥1.0 判 productive）</text>
+        <text x="896" y="764" fill="#7ee787" font-size="11.5">• 统计今日产出率 / 空转率（idleRate）</text>
+        <text x="896" y="786" fill="#a2d9af" font-size="11">  → 回流 22:30 复盘与次日 00:00 规划，持续校准作息</text>
+
+        <!-- Tier 2 -> Tier 3 -> Back to 22:30 Review feedback arrows (separated lanes y=560 vs y=571) -->
+        <!-- Wakeup Execution -> H3a Ledger -->
+        <path d="M 1110 534 L 1110 620" fill="none" stroke="#f2cc60" stroke-width="1.8" marker-end="url(#aGold)"/>
+        <!-- Guardrails gate into Wakeup Execution (lane y=560) -->
+        <path d="M 656 622 L 656 560 L 760 560 L 760 536" fill="none" stroke="#f78166" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#aRed)"/>
+        <!-- H3a Ledger feeds back to 22:30 Review (lane y=571, zero overlap) -->
+        <path d="M 980 622 L 980 571 L 330 571 L 330 536" fill="none" stroke="#f2cc60" stroke-width="1.6" marker-end="url(#aGold)"/>
+      </svg>
+
+      <!-- VIEW 3: GOAL-DRIVEN & SELF-LEARNING FLYWHEEL -->
       <svg id="svg-flywheel" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
         <defs>
           <linearGradient id="bgGrad2" x1="0" y1="0" x2="1" y2="1">
@@ -364,24 +514,31 @@
 
   <script>
     const svgOverview = document.getElementById('svg-overview');
+    const svgAutonomy = document.getElementById('svg-autonomy');
     const svgFlywheel = document.getElementById('svg-flywheel');
     const btnOverview = document.getElementById('btnOverview');
+    const btnAutonomy = document.getElementById('btnAutonomy');
     const btnFlywheel = document.getElementById('btnFlywheel');
     let current = 'overview';
 
     function switchView(view) {
       current = view;
       svgOverview.classList.toggle('hidden', view !== 'overview');
+      svgAutonomy.classList.toggle('hidden', view !== 'autonomy');
       svgFlywheel.classList.toggle('hidden', view !== 'flywheel');
       btnOverview.classList.toggle('active', view === 'overview');
+      btnAutonomy.classList.toggle('active', view === 'autonomy');
       btnFlywheel.classList.toggle('active', view === 'flywheel');
     }
 
     btnOverview.onclick = () => switchView('overview');
+    btnAutonomy.onclick = () => switchView('autonomy');
     btnFlywheel.onclick = () => switchView('flywheel');
 
     function activeSvg() {
-      return current === 'overview' ? svgOverview : svgFlywheel;
+      if (current === 'autonomy') return svgAutonomy;
+      if (current === 'flywheel') return svgFlywheel;
+      return svgOverview;
     }
 
     document.getElementById('btnSvg').onclick = () => {

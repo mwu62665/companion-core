@@ -73,7 +73,47 @@ flowchart TB
 
 ---
 
-## 2. Goal-Driven & Self-Learning Flywheel / 目标驱动与自我学习闭环
+## 2. Goal-Driven Autonomy & Self-Scheduling Architecture / 目标驱动与自主唤醒结构图
+
+```mermaid
+flowchart TB
+  subgraph TREE["1. Living Plan Goal Tree (goal-methodology-engine.mjs)"]
+    LT["Long-Term Direction<br/>(Identity + Versioned Methodology vN)"]
+    ST["Short-Term Milestones<br/>(Multi-day progress & dependencies)"]
+    DY["Daily Goals (1-3 Concrete Targets)<br/>acceptanceCriteria + stopLoss + progressPct"]
+    LT --> ST --> DY
+  end
+
+  subgraph ANCHORS["2. Daily Self-Scheduling Anchors"]
+    A00["00:00 Daily Planning Anchor<br/>(24h anti-sleep floor · schedules valley heavy work)"]
+    A22["22:30 Nightly Review + Sleep Consolidation<br/>(Evaluates goals & H3a yield · defers if owner chatting)"]
+  end
+
+  subgraph WAKE["3. Goal-Bound Wakeup & Multi-Source Triggers (wakeup-rhythm.mjs)"]
+    ALM["Autonomous Alarms (manage_schedule)<br/>once/recurring · goalId + intentId + wake_note"]
+    EVT["0-Token Event Wakeups<br/>@board notes · owner checkpoints · review回流"]
+    RUN["Wakeup Execution Turn (N1 · 5 hops)<br/>Advance goal -> Log diary/KB -> Schedule next wakeup"]
+    ALM --> RUN
+    EVT --> RUN
+  end
+
+  subgraph GUARD["4. Peak/Valley Rhythm, Guardrails & H3a Wake Ledger"]
+    PV["Peak (08:30-00:30, 6/day) vs Valley (00:30-08:30, 12/day)<br/>Quiet Hours (01:00-08:00): silent background work, no owner ping"]
+    SAFE["4 Anti-Runaway Guardrails<br/>Interval >=10m · Daily caps · Urgent/VIP bypass · 60/80/100% quota"]
+    H3A["H3a Wake Ledger (Ring 200)<br/>Weighted output (productive vs idle) -> feeds 22:30 review"]
+  end
+
+  DY --> A00
+  DY --> ALM
+  A00 --> ALM
+  SAFE -. "Gates dispatch" .-> RUN
+  RUN --> H3A
+  H3A --> A22
+```
+
+---
+
+## 3. Goal-Driven & Self-Learning Flywheel / 目标驱动与自我学习闭环
 
 ```mermaid
 flowchart LR
