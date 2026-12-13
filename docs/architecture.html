@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Companion Core — 系统架构图</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --border: #243047;
+      --text: #e6edf7;
+      --muted: #8ea0bc;
+      --accent: #58a6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .title-group h1 { margin: 0; font-size: 18px; letter-spacing: 0.02em; }
+    .title-group p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      background: #1b2436;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    button:hover { border-color: var(--accent); }
+    button.active { background: rgba(88, 166, 255, 0.16); border-color: var(--accent); color: #fff; }
+    button.primary { background: var(--accent); color: #07111e; border-color: var(--accent); font-weight: 600; }
+    main {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: auto;
+    }
+    .stage {
+      background: #0d1320;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      max-width: 100%;
+      overflow: auto;
+    }
+    .hidden { display: none; }
+    svg { display: block; max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <h1>Companion Core · 系统架构图（v1.0.0）</h1>
+      <p>零外部依赖 · Node 24 ESM + node:sqlite (WAL + CJK FTS5) · 多人格目标驱动与非参数化自学习内核</p>
+    </div>
+    <div class="toolbar">
+      <button class="active" id="btnOverview">① 全局分层架构图</button>
+      <button id="btnFlywheel">② 目标驱动与自学习飞轮</button>
+      <button class="primary" id="btnPng">导出高清 PNG (2x)</button>
+      <button id="btnSvg">导出矢量 SVG</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <!-- VIEW 1: SYSTEM LAYERED ARCHITECTURE -->
+      <svg id="svg-overview" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 900" width="1320" height="900">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0d1320"/>
+            <stop offset="100%" stop-color="#111a2c"/>
+          </linearGradient>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6cb6ff"/>
+          </marker>
+          <marker id="arrowWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f78166"/>
+          </marker>
+          <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#56d364"/>
+          </marker>
+        </defs>
+
+        <rect width="1320" height="900" rx="14" fill="url(#bgGrad)"/>
+
+        <!-- Title Banner -->
+        <text x="40" y="42" fill="#f0f6fc" font-size="22" font-weight="700">Companion Core — Multi-Persona AI Companion &amp; Self-Learning Kernel</text>
+        <text x="40" y="64" fill="#8ea0bc" font-size="13">Zero npm dependencies · Node.js 24 ESM + built-in node:sqlite (WAL + CJK 2-gram FTS5) · Zero hardcoded personas</text>
+
+        <!-- LAYER 1: Entry & Security Perimeter -->
+        <rect x="30" y="84" width="1260" height="104" rx="12" fill="#131c2e" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="48" y="108" fill="#79c0ff" font-size="13" font-weight="700">LAYER 1 · 入口与统一安全边界（Entry &amp; Security Perimeter）</text>
+
+        <rect x="48" y="120" width="240" height="54" rx="8" fill="#1a2740" stroke="#3b598a"/>
+        <text x="168" y="143" text-anchor="middle" fill="#e6edf7" font-size="13" font-weight="600">原生单页 Web 控制台</text>
+        <text x="168" y="162" text-anchor="middle" fill="#8ea0bc" font-size="11">零基础建人格 · 目标/方法论/任务面板</text>
+
+        <rect x="316" y="120" width="220" height="54" rx="8" fill="#1a2740" stroke="#3b598a"/>
+        <text x="426" y="143" text-anchor="middle" fill="#e6edf7" font-size="13" font-weight="600">REST API (/v1/*)</text>
+        <text x="426" y="162" text-anchor="middle" fill="#8ea0bc" font-size="11">Chat · Goals · KB · Tasks · Quota</text>
+
+        <rect x="576" y="120" width="320" height="54" rx="8" fill="#182f27" stroke="#2ea043"/>
+        <text x="736" y="143" text-anchor="middle" fill="#7ee787" font-size="13" font-weight="600">auth.mjs · 统一鉴权 authorizeRequest</text>
+        <text x="736" y="162" text-anchor="middle" fill="#a2d9af" font-size="11">Localhost 同源 HttpOnly Cookie 握手 + Bearer Token</text>
+
+        <rect x="936" y="120" width="334" height="54" rx="8" fill="#2d1d22" stroke="#da3633" stroke-dasharray="5 3"/>
+        <text x="1103" y="143" text-anchor="middle" fill="#ffa198" font-size="13" font-weight="600">外部 / 公开频道（Group / Stranger）</text>
+        <text x="1103" y="162" text-anchor="middle" fill="#e2a5a0" font-size="11">硬剥离：羁绊卡 · 悄悄话 · dispatch_foreman · system_arch</text>
+
+        <line x1="288" y1="147" x2="574" y2="147" stroke="#6cb6ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="536" y1="147" x2="574" y2="147" stroke="#6cb6ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- LAYER 2: Dual-Brain & Native Signals -->
+        <rect x="30" y="208" width="1260" height="206" rx="12" fill="#131c2e" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="48" y="232" fill="#79c0ff" font-size="13" font-weight="700">LAYER 2 · 主小脑分层与双原生神经信号（N1 Brain + N2 Cerebellum + Foreman + 0ms Outbound Gate）</text>
+
+        <rect x="48" y="248" width="270" height="148" rx="10" fill="#1a2740" stroke="#4474b8"/>
+        <text x="183" y="272" text-anchor="middle" fill="#e6edf7" font-size="14" font-weight="700">两段式上下文装配器</text>
+        <text x="183" y="290" text-anchor="middle" fill="#79c0ff" font-size="11">src/assembler.mjs</text>
+        <text x="64" y="314" fill="#c9d6e8" font-size="11.5">• 身份基因卡 + 实时自我状态（防幻觉）</text>
+        <text x="64" y="334" fill="#c9d6e8" font-size="11.5">• 活跃目标树 + 生效方法论 (vN)</text>
+        <text x="64" y="354" fill="#c9d6e8" font-size="11.5">• 专题 Skill 单行目录 + Reflexion 错题</text>
+        <text x="64" y="374" fill="#c9d6e8" font-size="11.5">• 关系卡（私聊羁绊 / 群聊单人印象）</text>
+
+        <rect x="358" y="248" width="240" height="148" rx="10" fill="#1d2c4a" stroke="#58a6ff" stroke-width="2"/>
+        <text x="478" y="274" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">N1 主脑推理引擎</text>
+        <text x="478" y="293" text-anchor="middle" fill="#79c0ff" font-size="11">src/chat-engine.mjs</text>
+        <text x="374" y="318" fill="#d2e3fc" font-size="11.5">• 仅暴露 2 个极简原生神经信号</text>
+        <text x="374" y="338" fill="#d2e3fc" font-size="11.5">• 分档多跳：外部 2 / 私聊 3 / 自主 5</text>
+        <text x="374" y="358" fill="#d2e3fc" font-size="11.5">• 同轮重复工具查询自动去重</text>
+        <text x="374" y="378" fill="#d2e3fc" font-size="11.5">• 主体权衡：接受/拒绝/犹豫/提替代</text>
+
+        <rect x="640" y="248" width="305" height="68" rx="10" fill="#162d38" stroke="#39c5cf"/>
+        <text x="792" y="270" text-anchor="middle" fill="#76e3ea" font-size="13" font-weight="700">信号 1（同步）· ask_cerebellum (N2)</text>
+        <text x="792" y="289" text-anchor="middle" fill="#b8e7eb" font-size="11">记忆/知识检索 · 读 Skill · L0/L1/L2 架构视野</text>
+        <text x="792" y="305" text-anchor="middle" fill="#b8e7eb" font-size="11">日记/悄悄话 · 目标/方法论 · 闹钟 · 协作留言板</text>
+
+        <rect x="640" y="328" width="305" height="68" rx="10" fill="#27213d" stroke="#a371f7"/>
+        <text x="792" y="350" text-anchor="middle" fill="#d2a8ff" font-size="13" font-weight="700">信号 2（异步）· dispatch_foreman</text>
+        <text x="792" y="369" text-anchor="middle" fill="#dfd0f7" font-size="11">owner_vip（免限流） vs autonomous（受配额）</text>
+        <text x="792" y="385" text-anchor="middle" fill="#dfd0f7" font-size="11">business / system_evo 隔离 · 人工断点挂起恢复</text>
+
+        <rect x="984" y="248" width="286" height="148" rx="10" fill="#2f1c20" stroke="#f85149" stroke-width="1.8"/>
+        <text x="1127" y="272" text-anchor="middle" fill="#ffa198" font-size="14" font-weight="700">0ms 出站双层安全硬闸门</text>
+        <text x="1127" y="290" text-anchor="middle" fill="#f78166" font-size="11">src/outbound-gate.mjs</text>
+        <text x="1000" y="314" fill="#f3c5c2" font-size="11.5">• 拦截密钥 / Cookie / 私密标记</text>
+        <text x="1000" y="334" fill="#f3c5c2" font-size="11.5">• 拦截内部函数名 / 架构词 / 半截 JSON</text>
+        <text x="1000" y="354" fill="#f3c5c2" font-size="11.5">• 拦截 PII / 内网 IP / 自定义敏感词</text>
+        <text x="1000" y="374" fill="#f3c5c2" font-size="11.5">• 命中最多重写 1 次，自动记 Reflexion</text>
+
+        <!-- Layer 1 -> Layer 2 arrows -->
+        <line x1="736" y1="174" x2="183" y2="246" stroke="#6cb6ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="1103" y1="174" x2="260" y2="246" stroke="#f78166" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrowWarn)"/>
+        <!-- Internal Layer 2 arrows -->
+        <line x1="318" y1="322" x2="356" y2="322" stroke="#6cb6ff" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="598" y1="286" x2="638" y2="286" stroke="#39c5cf" stroke-width="1.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+        <line x1="598" y1="360" x2="638" y2="360" stroke="#a371f7" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <path d="M 478 248 L 478 222 L 1127 222 L 1127 246" fill="none" stroke="#f78166" stroke-width="1.6" marker-end="url(#arrowWarn)"/>
+
+        <!-- LAYER 3: Goal-Driven Autonomy, Learning & Governance -->
+        <rect x="30" y="434" width="1260" height="218" rx="12" fill="#131c2e" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="48" y="458" fill="#79c0ff" font-size="13" font-weight="700">LAYER 3 · 目标驱动、自主节律、非参数化自学习与风控治理（Core Intelligence &amp; Governance Engines）</text>
+
+        <!-- Card 3A: Goals & Methodology -->
+        <rect x="48" y="474" width="290" height="160" rx="10" fill="#1a263b" stroke="#58a6ff"/>
+        <text x="193" y="497" text-anchor="middle" fill="#79c0ff" font-size="13.5" font-weight="700">目标驱动 &amp; 版本化方法论</text>
+        <text x="193" y="514" text-anchor="middle" fill="#8ea0bc" font-size="11">goal-methodology-engine.mjs</text>
+        <text x="64" y="538" fill="#d0ddf0" font-size="11.5">• Living Plan 三层目标（日/短/长）</text>
+        <text x="64" y="558" fill="#d0ddf0" font-size="11.5">• 强制验收标准 + 失败止损线</text>
+        <text x="64" y="578" fill="#d0ddf0" font-size="11.5">• 方法论 v1→v2→v3 提案与审阅升版</text>
+        <text x="64" y="598" fill="#d0ddf0" font-size="11.5">• 60m 冷却 / ownerExpress 直通</text>
+        <text x="64" y="618" fill="#d0ddf0" font-size="11.5">• 历史快照完整保留，支持一键回滚</text>
+
+        <!-- Card 3B: Wakeup Rhythm & Quota Router -->
+        <rect x="358" y="474" width="290" height="160" rx="10" fill="#1a263b" stroke="#3fb950"/>
+        <text x="503" y="497" text-anchor="middle" fill="#7ee787" font-size="13.5" font-weight="700">自主唤醒节律 &amp; 零 Token 配额</text>
+        <text x="503" y="514" text-anchor="middle" fill="#8ea0bc" font-size="11">wakeup-rhythm.mjs + model-router.mjs</text>
+        <text x="374" y="538" fill="#d0ddf0" font-size="11.5">• 闹钟绑定 goalId，谷时 00:30-08:30</text>
+        <text x="374" y="558" fill="#d0ddf0" font-size="11.5">• 夜间静默窗 01:00-08:00 不扰民</text>
+        <text x="374" y="578" fill="#d0ddf0" font-size="11.5">• H3a 唤醒产出账本（productive/idle）</text>
+        <text x="374" y="598" fill="#d0ddf0" font-size="11.5">• 60%/80%/100% 探索配额阶梯降频</text>
+        <text x="374" y="618" fill="#d0ddf0" font-size="11.5">• 主人 VIP 通道永远豁免不限流</text>
+
+        <!-- Card 3C: Four-in-One Self-Learning -->
+        <rect x="668" y="474" width="300" height="160" rx="10" fill="#1a263b" stroke="#d29922"/>
+        <text x="818" y="497" text-anchor="middle" fill="#f2cc60" font-size="13.5" font-weight="700">四合一非参数化自学习闭环</text>
+        <text x="818" y="514" text-anchor="middle" fill="#8ea0bc" font-size="11">learning-feedback.mjs + skills-tools.mjs</text>
+        <text x="684" y="538" fill="#d0ddf0" font-size="11.5">• Reflexion 错题本：自动入账与避坑</text>
+        <text x="684" y="558" fill="#d0ddf0" font-size="11.5">• A-MEM 权威阶梯软取代（不硬删）</text>
+        <text x="684" y="578" fill="#d0ddf0" font-size="11.5">• 假设验证卡 + Brier 校准 Skill Score</text>
+        <text x="684" y="598" fill="#d0ddf0" font-size="11.5">• 共享工具跨 ≥2 天独立验证转正</text>
+        <text x="684" y="618" fill="#d0ddf0" font-size="11.5">• 记忆衰减 + 聊到一半防打断顺延</text>
+
+        <!-- Card 3D: Deterministic Risk & Self-Arch -->
+        <rect x="988" y="474" width="282" height="160" rx="10" fill="#1a263b" stroke="#f78166"/>
+        <text x="1129" y="497" text-anchor="middle" fill="#ffa198" font-size="13.5" font-weight="700">确定性风控锁 &amp; 自我视野</text>
+        <text x="1129" y="514" text-anchor="middle" fill="#8ea0bc" font-size="11">autonomy-gates.mjs + self-arch-gateway.mjs</text>
+        <text x="1004" y="538" fill="#d0ddf0" font-size="11.5">• 纯代码 T1/T2/T3 定级（不信模型自报）</text>
+        <text x="1004" y="558" fill="#d0ddf0" font-size="11.5">• 宪法路径黑名单命中转 NEEDS_OWNER</text>
+        <text x="1004" y="578" fill="#d0ddf0" font-size="11.5">• evo_write_mutex 串行锁 + 金丝雀回滚</text>
+        <text x="1004" y="598" fill="#d0ddf0" font-size="11.5">• L0/L1/L2 渐进架构视野（internalOnly）</text>
+        <text x="1004" y="618" fill="#d0ddf0" font-size="11.5">• 专题 Skill 渐进披露（agentskills.io）</text>
+
+        <!-- Layer 2 -> Layer 3 connectors -->
+        <line x1="792" y1="396" x2="503" y2="472" stroke="#56d364" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+        <line x1="792" y1="396" x2="1129" y2="472" stroke="#a371f7" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="1127" y1="396" x2="860" y2="472" stroke="#f78166" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowWarn)"/>
+
+        <!-- LAYER 4: Local Zero-Dependency Storage -->
+        <rect x="30" y="672" width="1260" height="196" rx="12" fill="#101a28" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="48" y="696" fill="#79c0ff" font-size="13" font-weight="700">LAYER 4 · 零依赖本地持久化与物理隔离存储（node:sqlite WAL + CJK 2-gram FTS5 + Optional RRF Hybrid Recall）</text>
+
+        <rect x="48" y="714" width="400" height="134" rx="10" fill="#162235" stroke="#3b598a"/>
+        <text x="248" y="737" text-anchor="middle" fill="#e6edf7" font-size="13" font-weight="700">核心运行与知识表（Core &amp; Knowledge）</text>
+        <text x="64" y="761" fill="#9fb3ce" font-size="11.5">• personas（0 预置，支持从零任意创建/归档）</text>
+        <text x="64" y="781" fill="#9fb3ce" font-size="11.5">• goals + methodology_revisions + schedules</text>
+        <text x="64" y="801" fill="#9fb3ce" font-size="11.5">• knowledge_entries（三层 + CJK FTS5 + RRF）</text>
+        <text x="64" y="821" fill="#9fb3ce" font-size="11.5">• board_posts（多人格 / @owner 共享协作板）</text>
+
+        <rect x="468" y="714" width="380" height="134" rx="10" fill="#162235" stroke="#d29922"/>
+        <text x="658" y="737" text-anchor="middle" fill="#f2cc60" font-size="13" font-weight="700">学习、校准与任务账本（Learning &amp; Ops）</text>
+        <text x="484" y="761" fill="#c9d6e8" font-size="11.5">• foreman_tasks（异步任务队列 &amp; 人工断点）</text>
+        <text x="484" y="781" fill="#c9d6e8" font-size="11.5">• reflexion_notes（错题本）+ reflections（复盘）</text>
+        <text x="484" y="801" fill="#c9d6e8" font-size="11.5">• hypothesis_cards（预测概率 + Brier 校准分）</text>
+        <text x="484" y="821" fill="#c9d6e8" font-size="11.5">• shared_tools（trial→active）+ settings（账本/配额）</text>
+
+        <rect x="868" y="714" width="402" height="134" rx="10" fill="#2a1921" stroke="#f85149" stroke-width="1.6"/>
+        <text x="1069" y="737" text-anchor="middle" fill="#ffa198" font-size="13" font-weight="700">硬隔离隐私分区（Hard Privacy Partitions）</text>
+        <text x="884" y="761" fill="#f3c5c2" font-size="11.5">• messages [privacy_scope='intimate'] 单向隔离</text>
+        <text x="884" y="781" fill="#f3c5c2" font-size="11.5">• diary_entries [kind='whisper', visibility='kept']</text>
+        <text x="884" y="801" fill="#f3c5c2" font-size="11.5">• peer_impressions [按 peerKey 单人隔离]</text>
+        <text x="884" y="821" fill="#f3c5c2" font-size="11.5">• owner_bond_card [外部频道代码级物理剔除]</text>
+
+        <!-- Layer 3 -> Layer 4 arrows -->
+        <line x1="193" y1="634" x2="193" y2="712" stroke="#6cb6ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="503" y1="634" x2="540" y2="712" stroke="#56d364" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+        <line x1="818" y1="634" x2="740" y2="712" stroke="#f2cc60" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="1129" y1="634" x2="1069" y2="712" stroke="#f78166" stroke-width="1.5" marker-end="url(#arrowWarn)"/>
+      </svg>
+
+      <!-- VIEW 2: GOAL-DRIVEN & SELF-LEARNING FLYWHEEL -->
+      <svg id="svg-flywheel" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+        <defs>
+          <linearGradient id="bgGrad2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0d1320"/>
+            <stop offset="100%" stop-color="#131c30"/>
+          </linearGradient>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+          </marker>
+        </defs>
+
+        <rect width="1200" height="680" rx="14" fill="url(#bgGrad2)"/>
+        <text x="40" y="44" fill="#f0f6fc" font-size="22" font-weight="700">目标驱动 × 非参数化自我学习闭环飞轮</text>
+        <text x="40" y="68" fill="#8ea0bc" font-size="13">不修改大模型参数权重，靠「活计划目标 + 客观反馈结算 + 方法论版本演进」实现可验证的长期成长</text>
+
+        <!-- Center Hub -->
+        <circle cx="600" cy="370" r="98" fill="#172338" stroke="#58a6ff" stroke-width="2.5"/>
+        <text x="600" y="352" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">独立人格主体</text>
+        <text x="600" y="376" text-anchor="middle" fill="#79c0ff" font-size="12">基因卡 · 日记 · 悄悄话</text>
+        <text x="600" y="396" text-anchor="middle" fill="#8ea0bc" font-size="11.5">真实状态托底的主体性</text>
+
+        <!-- Step 1: Top -->
+        <rect x="430" y="106" width="340" height="92" rx="12" fill="#1a2942" stroke="#58a6ff" stroke-width="1.8"/>
+        <text x="600" y="134" text-anchor="middle" fill="#79c0ff" font-size="15" font-weight="700">1. 每日规划（Living Plan）</text>
+        <text x="600" y="157" text-anchor="middle" fill="#d0ddf0" font-size="12">结合生效方法论 vN + 昨晚复盘 + 谷时配置</text>
+        <text x="600" y="177" text-anchor="middle" fill="#8ea0bc" font-size="11.5">拆出 1~3 个带「验收标准 + 止损线」的硬目标</text>
+
+        <!-- Step 2: Top Right -->
+        <rect x="850" y="210" width="300" height="96" rx="12" fill="#182e29" stroke="#3fb950" stroke-width="1.8"/>
+        <text x="1000" y="238" text-anchor="middle" fill="#7ee787" font-size="15" font-weight="700">2. 目标绑定唤醒</text>
+        <text x="1000" y="261" text-anchor="middle" fill="#d0ddf0" font-size="12">闹钟绑定 goalId · 谷时干重活 / 峰时重响应</text>
+        <text x="1000" y="281" text-anchor="middle" fill="#8ea0bc" font-size="11.5">受每日预算与 60/80/100% 配额保护防空转</text>
+
+        <!-- Step 3: Bottom Right -->
+        <rect x="850" y="420" width="300" height="96" rx="12" fill="#26203c" stroke="#a371f7" stroke-width="1.8"/>
+        <text x="1000" y="448" text-anchor="middle" fill="#d2a8ff" font-size="15" font-weight="700">3. 执行与双信号协作</text>
+        <text x="1000" y="471" text-anchor="middle" fill="#d0ddf0" font-size="12">同步 ask_cerebellum + 异步 dispatch_foreman</text>
+        <text x="1000" y="491" text-anchor="middle" fill="#8ea0bc" font-size="11.5">遇阻走人工断点挂起 · 协作板 @同伴 / @主人</text>
+
+        <!-- Step 4: Bottom -->
+        <rect x="430" y="534" width="340" height="96" rx="12" fill="#2c2419" stroke="#d29922" stroke-width="1.8"/>
+        <text x="600" y="562" text-anchor="middle" fill="#f2cc60" font-size="15" font-weight="700">4. 客观外部反馈结算</text>
+        <text x="600" y="585" text-anchor="middle" fill="#d0ddf0" font-size="12">出站闸门拦截 · 假设卡 Brier 校准分结算</text>
+        <text x="600" y="605" text-anchor="middle" fill="#8ea0bc" font-size="11.5">H3a 唤醒产出率 · 工具跨日独立验证转正</text>
+
+        <!-- Step 5: Bottom Left -->
+        <rect x="50" y="420" width="300" height="96" rx="12" fill="#2d1c22" stroke="#f78166" stroke-width="1.8"/>
+        <text x="200" y="448" text-anchor="middle" fill="#ffa198" font-size="15" font-weight="700">5. 晚间复盘 &amp; 睡前巩固</text>
+        <text x="200" y="471" text-anchor="middle" fill="#d0ddf0" font-size="12">对照目标达成率与错题产出结构化复盘</text>
+        <text x="200" y="491" text-anchor="middle" fill="#8ea0bc" font-size="11.5">主人正在聊天时自动写入顺延账本不打断</text>
+
+        <!-- Step 6: Top Left -->
+        <rect x="50" y="210" width="300" height="96" rx="12" fill="#162d38" stroke="#39c5cf" stroke-width="1.8"/>
+        <text x="200" y="238" text-anchor="middle" fill="#76e3ea" font-size="15" font-weight="700">6. 非参数化沉淀升版</text>
+        <text x="200" y="261" text-anchor="middle" fill="#d0ddf0" font-size="12">写入 Reflexion 错题 + A-MEM 权威软取代</text>
+        <text x="200" y="281" text-anchor="middle" fill="#8ea0bc" font-size="11.5">发起方法论 vN→vN+1 提案（审阅生效 / 可回滚）</text>
+
+        <!-- Flywheel Arrows -->
+        <path d="M 770 152 Q 920 152 960 206" fill="none" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arr2)"/>
+        <path d="M 1000 306 L 1000 416" fill="none" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arr2)"/>
+        <path d="M 960 516 Q 920 582 774 582" fill="none" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arr2)"/>
+        <path d="M 430 582 Q 280 582 240 520" fill="none" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arr2)"/>
+        <path d="M 200 420 L 200 310" fill="none" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arr2)"/>
+        <path d="M 240 210 Q 280 152 426 152" fill="none" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arr2)"/>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    const svgOverview = document.getElementById('svg-overview');
+    const svgFlywheel = document.getElementById('svg-flywheel');
+    const btnOverview = document.getElementById('btnOverview');
+    const btnFlywheel = document.getElementById('btnFlywheel');
+    let current = 'overview';
+
+    function switchView(view) {
+      current = view;
+      svgOverview.classList.toggle('hidden', view !== 'overview');
+      svgFlywheel.classList.toggle('hidden', view !== 'flywheel');
+      btnOverview.classList.toggle('active', view === 'overview');
+      btnFlywheel.classList.toggle('active', view === 'flywheel');
+    }
+
+    btnOverview.onclick = () => switchView('overview');
+    btnFlywheel.onclick = () => switchView('flywheel');
+
+    function activeSvg() {
+      return current === 'overview' ? svgOverview : svgFlywheel;
+    }
+
+    document.getElementById('btnSvg').onclick = () => {
+      const svg = activeSvg();
+      const xml = new XMLSerializer().serializeToString(svg);
+      const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `companion-core-${current}.svg`;
+      a.click();
+    };
+
+    document.getElementById('btnPng').onclick = () => {
+      const svg = activeSvg();
+      const vb = svg.viewBox.baseVal;
+      const scale = 2;
+      const xml = new XMLSerializer().serializeToString(svg);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = vb.width * scale;
+        canvas.height = vb.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, 0, 0);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `companion-core-${current}-2x.png`;
+        a.click();
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    };
+  </script>
+</body>
+</html>

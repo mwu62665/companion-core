@@ -6,6 +6,28 @@
 
 ---
 
+## System Architecture / 系统架构图
+
+> Interactive high-res SVG/PNG exporter: open [`docs/architecture.html`](./docs/architecture.html) in any browser. Full breakdown: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+
+```mermaid
+flowchart TB
+  UI["Web Console / REST API (/v1/*)"] --> AUTH["auth.mjs · authorizeRequest"]
+  EXT["External / Public Channels"] -. "Hard-stripped:<br/>no ownerBond / foreman / system_arch" .-> ASM
+  AUTH --> ASM["assembler.mjs · Two-Stage Context Assembler"]
+  ASM --> N1["N1 Primary Brain (chat-engine.mjs)"]
+  N1 <--> CERE["Signal 1 (Sync): ask_cerebellum (N2)<br/>Memory · KB · Skills · Goals · Rhythm · Board"]
+  N1 --> FORE["Signal 2 (Async): dispatch_foreman<br/>owner_vip vs autonomous · Owner Checkpoints"]
+  N1 --> GATE["outbound-gate.mjs · 0ms Safety Gate"]
+  GATE -. "Violations -> Reflexion" .-> LEARN["Four-in-One Non-Parametric Learning<br/>Reflexion · A-MEM · Brier Hypotheses · Sleep Deferral"]
+  FORE --> RISK["autonomy-gates.mjs (T1/T2/T3) + model-router.mjs (60/80/100% Quota)"]
+  CERE <--> DB[("node:sqlite WAL + CJK 2-Gram FTS5<br/>+ One-Way Intimate / Kept Whisper Isolation")]
+  LEARN <--> DB
+  RISK <--> DB
+```
+
+---
+
 ## Core Architecture Pillars / 核心架构支柱
 
 1. **Goal-Driven Living Plan & Versioned Methodology (`src/goal-methodology-engine.mjs`)**
