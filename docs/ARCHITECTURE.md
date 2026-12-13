@@ -27,8 +27,9 @@ flowchart TB
     AUTH --> ASM
     EXT -. "Hard-stripped:<br/>no ownerBond / no foreman / no system_arch" .-> ASM
     ASM --> N1
-    N1 <--> SIG1
-    N1 --> SIG2
+    N1 -- "Signal 1 (Sync): ask_cerebellum(action)<br/>2/3/5 hops · same-turn dedup" --> SIG1
+    SIG1 -- "Compressed fact cards<br/>ephemeral turn injection · scope-filtered" --> N1
+    N1 -- "Signal 2 (Async): dispatch_foreman" --> SIG2
     N1 --> GATE
   end
 

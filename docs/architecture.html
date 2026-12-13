@@ -87,7 +87,7 @@
   <main>
     <div class="stage">
       <!-- VIEW 1: SYSTEM LAYERED ARCHITECTURE -->
-      <svg id="svg-overview" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 900" width="1320" height="900">
+      <svg id="svg-overview" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 960" width="1320" height="960">
         <defs>
           <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#0d1320"/>
@@ -95,6 +95,12 @@
           </linearGradient>
           <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#6cb6ff"/>
+          </marker>
+          <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#39c5cf"/>
+          </marker>
+          <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a371f7"/>
           </marker>
           <marker id="arrowWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#f78166"/>
@@ -104,7 +110,7 @@
           </marker>
         </defs>
 
-        <rect width="1320" height="900" rx="14" fill="url(#bgGrad)"/>
+        <rect width="1320" height="960" rx="14" fill="url(#bgGrad)"/>
 
         <!-- Title Banner -->
         <text x="40" y="42" fill="#f0f6fc" font-size="22" font-weight="700">Companion Core — Multi-Persona AI Companion &amp; Self-Learning Kernel</text>
@@ -134,131 +140,157 @@
         <line x1="536" y1="147" x2="574" y2="147" stroke="#6cb6ff" stroke-width="1.5" marker-end="url(#arrow)"/>
 
         <!-- LAYER 2: Dual-Brain & Native Signals -->
-        <rect x="30" y="218" width="1260" height="202" rx="12" fill="#131c2e" stroke="#2c3e5e" stroke-width="1.5"/>
-        <text x="48" y="242" fill="#79c0ff" font-size="13" font-weight="700">LAYER 2 · 主小脑分层与双原生神经信号（N1 Brain + N2 Cerebellum + Foreman + 0ms Outbound Gate）</text>
+        <rect x="30" y="216" width="1260" height="252" rx="12" fill="#131c2e" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="48" y="240" fill="#79c0ff" font-size="13" font-weight="700">LAYER 2 · 主小脑双向通信与双原生神经信号（N1 Brain ⇄ N2 Cerebellum + Async Foreman + 0ms Outbound Gate）</text>
 
-        <rect x="48" y="258" width="270" height="146" rx="10" fill="#1a2740" stroke="#4474b8"/>
-        <text x="183" y="282" text-anchor="middle" fill="#e6edf7" font-size="14" font-weight="700">两段式上下文装配器</text>
-        <text x="183" y="300" text-anchor="middle" fill="#79c0ff" font-size="11">src/assembler.mjs</text>
-        <text x="64" y="324" fill="#c9d6e8" font-size="11.5">• 身份基因卡 + 实时自我状态（防幻觉）</text>
-        <text x="64" y="344" fill="#c9d6e8" font-size="11.5">• 活跃目标树 + 生效方法论 (vN)</text>
-        <text x="64" y="364" fill="#c9d6e8" font-size="11.5">• 专题 Skill 单行目录 + Reflexion 错题</text>
-        <text x="64" y="384" fill="#c9d6e8" font-size="11.5">• 关系卡（私聊羁绊 / 群聊单人印象）</text>
+        <!-- 2A: Context Assembler -->
+        <rect x="48" y="256" width="234" height="192" rx="10" fill="#1a2740" stroke="#4474b8"/>
+        <text x="165" y="280" text-anchor="middle" fill="#e6edf7" font-size="13.5" font-weight="700">两段式上下文装配器</text>
+        <text x="165" y="298" text-anchor="middle" fill="#79c0ff" font-size="11">src/assembler.mjs</text>
+        <text x="62" y="324" fill="#c9d6e8" font-size="11">• 身份基因卡 + 实时自我状态</text>
+        <text x="62" y="346" fill="#c9d6e8" font-size="11">• 活跃目标树 + 生效方法论 vN</text>
+        <text x="62" y="368" fill="#c9d6e8" font-size="11">• 专题 Skill 目录 + 错题避坑</text>
+        <text x="62" y="390" fill="#c9d6e8" font-size="11">• 关系卡（羁绊 / 单人印象）</text>
+        <text x="62" y="412" fill="#9fb3ce" font-size="10.5">（默认基础底盘，可随时由 N1</text>
+        <text x="62" y="428" fill="#9fb3ce" font-size="10.5">经小脑动态追问补查）</text>
 
-        <rect x="358" y="258" width="240" height="146" rx="10" fill="#1d2c4a" stroke="#58a6ff" stroke-width="2"/>
-        <text x="478" y="284" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">N1 主脑推理引擎</text>
-        <text x="478" y="303" text-anchor="middle" fill="#79c0ff" font-size="11">src/chat-engine.mjs</text>
-        <text x="374" y="328" fill="#d2e3fc" font-size="11.5">• 仅暴露 2 个极简原生神经信号</text>
-        <text x="374" y="348" fill="#d2e3fc" font-size="11.5">• 分档多跳：外部 2 / 私聊 3 / 自主 5</text>
-        <text x="374" y="368" fill="#d2e3fc" font-size="11.5">• 同轮重复工具查询自动去重</text>
-        <text x="374" y="388" fill="#d2e3fc" font-size="11.5">• 主体权衡：接受/拒绝/犹豫/提替代</text>
+        <!-- 2B: N1 Primary Brain -->
+        <rect x="316" y="256" width="218" height="122" rx="10" fill="#1d2c4a" stroke="#58a6ff" stroke-width="2"/>
+        <text x="425" y="280" text-anchor="middle" fill="#ffffff" font-size="14.5" font-weight="700">N1 主脑推理引擎</text>
+        <text x="425" y="298" text-anchor="middle" fill="#79c0ff" font-size="11">src/chat-engine.mjs</text>
+        <text x="330" y="320" fill="#d2e3fc" font-size="11">• 深度对话推理与主体决策</text>
+        <text x="330" y="340" fill="#d2e3fc" font-size="11">• 仅暴露 2 个极简原生信号</text>
+        <text x="330" y="360" fill="#d2e3fc" font-size="11">• 接受 / 拒绝 / 犹豫 / 提替代</text>
 
-        <rect x="640" y="258" width="305" height="68" rx="10" fill="#162d38" stroke="#39c5cf"/>
-        <text x="792" y="280" text-anchor="middle" fill="#76e3ea" font-size="13" font-weight="700">信号 1（同步）· ask_cerebellum (N2)</text>
-        <text x="792" y="299" text-anchor="middle" fill="#b8e7eb" font-size="11">记忆/知识检索 · 读 Skill · L0/L1/L2 架构视野</text>
-        <text x="792" y="315" text-anchor="middle" fill="#b8e7eb" font-size="11">日记/悄悄话 · 目标/方法论 · 闹钟 · 协作留言板</text>
+        <!-- 2C: Explicit Bidirectional N1 <-> N2 Communication Channel -->
+        <line x1="534" y1="292" x2="672" y2="292" stroke="#39c5cf" stroke-width="2" marker-end="url(#arrowCyan)"/>
+        <rect x="544" y="264" width="120" height="22" rx="4" fill="#0e222b" stroke="#39c5cf" stroke-width="0.8"/>
+        <text x="604" y="279" text-anchor="middle" fill="#76e3ea" font-size="10.5" font-weight="600">ask_cerebellum</text>
+        <text x="604" y="307" text-anchor="middle" fill="#9bdce2" font-size="9.5">同步追问 · 2/3/5跳去重</text>
 
-        <rect x="640" y="336" width="305" height="68" rx="10" fill="#27213d" stroke="#a371f7"/>
-        <text x="792" y="358" text-anchor="middle" fill="#d2a8ff" font-size="13" font-weight="700">信号 2（异步）· dispatch_foreman</text>
-        <text x="792" y="377" text-anchor="middle" fill="#dfd0f7" font-size="11">owner_vip（免限流） vs autonomous（受配额）</text>
-        <text x="792" y="393" text-anchor="middle" fill="#dfd0f7" font-size="11">business / system_evo 隔离 · 人工断点挂起恢复</text>
+        <line x1="674" y1="344" x2="536" y2="344" stroke="#6cb6ff" stroke-width="2" marker-end="url(#arrow)"/>
+        <rect x="544" y="322" width="120" height="18" rx="4" fill="#122138" stroke="#58a6ff" stroke-width="0.8"/>
+        <text x="604" y="335" text-anchor="middle" fill="#a5d6ff" font-size="10">压缩事实卡回注</text>
+        <text x="604" y="360" text-anchor="middle" fill="#8ea0bc" font-size="9.5">当轮瞬时注入 · 权限过滤</text>
 
-        <rect x="984" y="258" width="286" height="146" rx="10" fill="#2f1c20" stroke="#f85149" stroke-width="1.8"/>
-        <text x="1127" y="282" text-anchor="middle" fill="#ffa198" font-size="14" font-weight="700">0ms 出站双层安全硬闸门</text>
-        <text x="1127" y="300" text-anchor="middle" fill="#f78166" font-size="11">src/outbound-gate.mjs</text>
-        <text x="1000" y="324" fill="#f3c5c2" font-size="11.5">• 拦截密钥 / Cookie / 私密标记</text>
-        <text x="1000" y="344" fill="#f3c5c2" font-size="11.5">• 拦截内部函数名 / 架构词 / 半截 JSON</text>
-        <text x="1000" y="364" fill="#f3c5c2" font-size="11.5">• 拦截 PII / 内网 IP / 自定义敏感词</text>
-        <text x="1000" y="384" fill="#f3c5c2" font-size="11.5">• 命中最多重写 1 次，自动记 Reflexion</text>
+        <!-- 2D: N2 Cerebellum Engine (Dedicated Prominent Box) -->
+        <rect x="676" y="256" width="290" height="122" rx="10" fill="#122b36" stroke="#39c5cf" stroke-width="2"/>
+        <text x="821" y="280" text-anchor="middle" fill="#76e3ea" font-size="14.5" font-weight="700">N2 小脑执行器（同步）</text>
+        <text x="821" y="298" text-anchor="middle" fill="#9bdce2" font-size="11">src/cerebellum.mjs</text>
+        <text x="692" y="320" fill="#d3f3f6" font-size="11">• 查记忆/知识/Skill · 查 L0/L1/L2 视野</text>
+        <text x="692" y="340" fill="#d3f3f6" font-size="11">• 写日记/悄悄话 · 管目标/方法论/闹钟</text>
+        <text x="692" y="360" fill="#d3f3f6" font-size="11">• 外部频道硬屏蔽 internalOnly 与敏感动作</text>
 
-        <!-- Layer 1 -> Layer 2 clean orthogonal routing in corridor y=198/206 -->
-        <path d="M 736 174 L 736 198 L 168 198 L 168 256" fill="none" stroke="#6cb6ff" stroke-width="1.6" marker-end="url(#arrow)"/>
-        <path d="M 1103 174 L 1103 206 L 236 206 L 236 256" fill="none" stroke="#f78166" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrowWarn)"/>
-        <!-- Internal Layer 2 arrows -->
-        <line x1="318" y1="331" x2="356" y2="331" stroke="#6cb6ff" stroke-width="1.8" marker-end="url(#arrow)"/>
-        <line x1="598" y1="292" x2="638" y2="292" stroke="#39c5cf" stroke-width="1.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
-        <line x1="598" y1="370" x2="638" y2="370" stroke="#a371f7" stroke-width="1.8" marker-end="url(#arrow)"/>
-        <path d="M 478 404 L 478 412 L 1100 412 L 1100 406" fill="none" stroke="#f78166" stroke-width="1.6" marker-end="url(#arrowWarn)"/>
+        <!-- 2E: Async Signal 2 Foreman (Bottom bar under N1 -> N2 row) -->
+        <rect x="316" y="396" width="650" height="52" rx="9" fill="#241e3a" stroke="#a371f7" stroke-width="1.6"/>
+        <text x="334" y="418" fill="#d2a8ff" font-size="12.5" font-weight="700">信号 2（异步）· dispatch_foreman 包工头调度器（src/dispatcher.mjs）</text>
+        <text x="334" y="437" fill="#dfd0f7" font-size="10.2">owner_vip（免限流最高优） vs autonomous（配额受控） · business / system_evo 物理隔离 · awaiting_owner_input 人工断点</text>
+
+        <!-- N1 -> Foreman arrow -->
+        <line x1="425" y1="378" x2="425" y2="394" stroke="#a371f7" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+        <!-- 2F: 0ms Outbound Safety Gate -->
+        <rect x="996" y="256" width="274" height="192" rx="10" fill="#2f1c20" stroke="#f85149" stroke-width="1.8"/>
+        <text x="1133" y="280" text-anchor="middle" fill="#ffa198" font-size="14" font-weight="700">0ms 出站双层安全硬闸门</text>
+        <text x="1133" y="298" text-anchor="middle" fill="#f78166" font-size="11">src/outbound-gate.mjs</text>
+        <text x="1012" y="324" fill="#f3c5c2" font-size="11">• 拦截密钥 / Cookie / 私密标记</text>
+        <text x="1012" y="346" fill="#f3c5c2" font-size="11">• 拦截内部函数名 / 架构词 / JSON</text>
+        <text x="1012" y="368" fill="#f3c5c2" font-size="11">• 拦截 PII / 内网 IP / 自定义敏感词</text>
+        <text x="1012" y="390" fill="#f3c5c2" font-size="11">• 外部频道 AI 八股味快筛</text>
+        <text x="1012" y="414" fill="#ffa198" font-size="11">→ 命中打回 N1 重写（最多 1 次）</text>
+        <text x="1012" y="432" fill="#ffa198" font-size="11">→ 自动记入 Reflexion 错题本</text>
+
+        <!-- Layer 1 -> Layer 2 clean orthogonal routing in corridor y=196/204 -->
+        <path d="M 736 174 L 736 196 L 145 196 L 145 254" fill="none" stroke="#6cb6ff" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <path d="M 1103 174 L 1103 204 L 210 204 L 210 254" fill="none" stroke="#f78166" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrowWarn)"/>
+        <!-- Assembler -> N1 -->
+        <line x1="282" y1="318" x2="314" y2="318" stroke="#6cb6ff" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <!-- N1 -> Outbound Gate (clean top rail y=248 -> 982 -> 318) -->
+        <path d="M 425 256 L 425 247 L 980 247 L 980 318 L 994 318" fill="none" stroke="#f78166" stroke-width="1.6" marker-end="url(#arrowWarn)"/>
 
         <!-- LAYER 3: Goal-Driven Autonomy, Learning & Governance -->
-        <rect x="30" y="446" width="1260" height="206" rx="12" fill="#131c2e" stroke="#2c3e5e" stroke-width="1.5"/>
-        <text x="48" y="470" fill="#79c0ff" font-size="13" font-weight="700">LAYER 3 · 目标驱动、自主节律、非参数化自学习与风控治理（Core Intelligence &amp; Governance Engines）</text>
+        <rect x="30" y="502" width="1260" height="206" rx="12" fill="#131c2e" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="48" y="526" fill="#79c0ff" font-size="13" font-weight="700">LAYER 3 · 目标驱动、自主节律、非参数化自学习与风控治理（Core Intelligence &amp; Governance Engines）</text>
 
         <!-- Card 3A: Goals & Methodology -->
-        <rect x="48" y="484" width="290" height="154" rx="10" fill="#1a263b" stroke="#58a6ff"/>
-        <text x="193" y="507" text-anchor="middle" fill="#79c0ff" font-size="13.5" font-weight="700">目标驱动 &amp; 版本化方法论</text>
-        <text x="193" y="524" text-anchor="middle" fill="#8ea0bc" font-size="11">goal-methodology-engine.mjs</text>
-        <text x="64" y="546" fill="#d0ddf0" font-size="11.5">• Living Plan 三层目标（日/短/长）</text>
-        <text x="64" y="566" fill="#d0ddf0" font-size="11.5">• 强制验收标准 + 失败止损线</text>
-        <text x="64" y="586" fill="#d0ddf0" font-size="11.5">• 方法论 v1→v2→v3 提案与审阅升版</text>
-        <text x="64" y="606" fill="#d0ddf0" font-size="11.5">• 60m 冷却 / ownerExpress 直通</text>
-        <text x="64" y="626" fill="#d0ddf0" font-size="11.5">• 历史快照完整保留，支持一键回滚</text>
+        <rect x="48" y="540" width="290" height="154" rx="10" fill="#1a263b" stroke="#58a6ff"/>
+        <text x="193" y="563" text-anchor="middle" fill="#79c0ff" font-size="13.5" font-weight="700">目标驱动 &amp; 版本化方法论</text>
+        <text x="193" y="580" text-anchor="middle" fill="#8ea0bc" font-size="11">goal-methodology-engine.mjs</text>
+        <text x="64" y="602" fill="#d0ddf0" font-size="11.5">• Living Plan 三层目标（日/短/长）</text>
+        <text x="64" y="622" fill="#d0ddf0" font-size="11.5">• 强制验收标准 + 失败止损线</text>
+        <text x="64" y="642" fill="#d0ddf0" font-size="11.5">• 方法论 v1→v2→v3 提案与审阅升版</text>
+        <text x="64" y="662" fill="#d0ddf0" font-size="11.5">• 60m 冷却 / ownerExpress 直通</text>
+        <text x="64" y="682" fill="#d0ddf0" font-size="11.5">• 历史快照完整保留，支持一键回滚</text>
 
         <!-- Card 3B: Wakeup Rhythm & Quota Router -->
-        <rect x="358" y="484" width="290" height="154" rx="10" fill="#1a263b" stroke="#3fb950"/>
-        <text x="503" y="507" text-anchor="middle" fill="#7ee787" font-size="13.5" font-weight="700">自主唤醒节律 &amp; 零 Token 配额</text>
-        <text x="503" y="524" text-anchor="middle" fill="#8ea0bc" font-size="11">wakeup-rhythm.mjs + model-router.mjs</text>
-        <text x="374" y="546" fill="#d0ddf0" font-size="11.5">• 闹钟绑定 goalId，谷时 00:30-08:30</text>
-        <text x="374" y="566" fill="#d0ddf0" font-size="11.5">• 夜间静默窗 01:00-08:00 不扰民</text>
-        <text x="374" y="586" fill="#d0ddf0" font-size="11.5">• H3a 唤醒产出账本（productive/idle）</text>
-        <text x="374" y="606" fill="#d0ddf0" font-size="11.5">• 60%/80%/100% 探索配额阶梯降频</text>
-        <text x="374" y="626" fill="#d0ddf0" font-size="11.5">• 主人 VIP 通道永远豁免不限流</text>
+        <rect x="358" y="540" width="290" height="154" rx="10" fill="#1a263b" stroke="#3fb950"/>
+        <text x="503" y="563" text-anchor="middle" fill="#7ee787" font-size="13.5" font-weight="700">自主唤醒节律 &amp; 零 Token 配额</text>
+        <text x="503" y="580" text-anchor="middle" fill="#8ea0bc" font-size="11">wakeup-rhythm.mjs + model-router.mjs</text>
+        <text x="374" y="602" fill="#d0ddf0" font-size="11.5">• 闹钟绑定 goalId，谷时 00:30-08:30</text>
+        <text x="374" y="622" fill="#d0ddf0" font-size="11.5">• 夜间静默窗 01:00-08:00 不扰民</text>
+        <text x="374" y="642" fill="#d0ddf0" font-size="11.5">• H3a 唤醒产出账本（productive/idle）</text>
+        <text x="374" y="662" fill="#d0ddf0" font-size="11.5">• 60%/80%/100% 探索配额阶梯降频</text>
+        <text x="374" y="682" fill="#d0ddf0" font-size="11.5">• 主人 VIP 通道永远豁免不限流</text>
 
         <!-- Card 3C: Four-in-One Self-Learning -->
-        <rect x="668" y="484" width="300" height="154" rx="10" fill="#1a263b" stroke="#d29922"/>
-        <text x="818" y="507" text-anchor="middle" fill="#f2cc60" font-size="13.5" font-weight="700">四合一非参数化自学习闭环</text>
-        <text x="818" y="524" text-anchor="middle" fill="#8ea0bc" font-size="11">learning-feedback.mjs + skills-tools.mjs</text>
-        <text x="684" y="546" fill="#d0ddf0" font-size="11.5">• Reflexion 错题本：自动入账与避坑</text>
-        <text x="684" y="566" fill="#d0ddf0" font-size="11.5">• A-MEM 权威阶梯软取代（不硬删）</text>
-        <text x="684" y="586" fill="#d0ddf0" font-size="11.5">• 假设验证卡 + Brier 校准 Skill Score</text>
-        <text x="684" y="606" fill="#d0ddf0" font-size="11.5">• 共享工具跨 ≥2 天独立验证转正</text>
-        <text x="684" y="626" fill="#d0ddf0" font-size="11.5">• 记忆衰减 + 聊到一半防打断顺延</text>
+        <rect x="668" y="540" width="300" height="154" rx="10" fill="#1a263b" stroke="#d29922"/>
+        <text x="818" y="563" text-anchor="middle" fill="#f2cc60" font-size="13.5" font-weight="700">四合一非参数化自学习闭环</text>
+        <text x="818" y="580" text-anchor="middle" fill="#8ea0bc" font-size="11">learning-feedback.mjs + skills-tools.mjs</text>
+        <text x="684" y="602" fill="#d0ddf0" font-size="11.5">• Reflexion 错题本：自动入账与避坑</text>
+        <text x="684" y="622" fill="#d0ddf0" font-size="11.5">• A-MEM 权威阶梯软取代（不硬删）</text>
+        <text x="684" y="642" fill="#d0ddf0" font-size="11.5">• 假设验证卡 + Brier 校准 Skill Score</text>
+        <text x="684" y="662" fill="#d0ddf0" font-size="11.5">• 共享工具跨 ≥2 天独立验证转正</text>
+        <text x="684" y="682" fill="#d0ddf0" font-size="11.5">• 记忆衰减 + 聊到一半防打断顺延</text>
 
         <!-- Card 3D: Deterministic Risk & Self-Arch -->
-        <rect x="988" y="484" width="282" height="154" rx="10" fill="#1a263b" stroke="#f78166"/>
-        <text x="1129" y="507" text-anchor="middle" fill="#ffa198" font-size="13.5" font-weight="700">确定性风控锁 &amp; 自我视野</text>
-        <text x="1129" y="524" text-anchor="middle" fill="#8ea0bc" font-size="11">autonomy-gates.mjs + self-arch-gateway.mjs</text>
-        <text x="1004" y="546" fill="#d0ddf0" font-size="11.5">• 纯代码 T1/T2/T3 定级（不信模型自报）</text>
-        <text x="1004" y="566" fill="#d0ddf0" font-size="11.5">• 宪法路径黑名单命中转 NEEDS_OWNER</text>
-        <text x="1004" y="586" fill="#d0ddf0" font-size="11.5">• evo_write_mutex 串行锁 + 金丝雀回滚</text>
-        <text x="1004" y="606" fill="#d0ddf0" font-size="11.5">• L0/L1/L2 渐进架构视野（internalOnly）</text>
-        <text x="1004" y="626" fill="#d0ddf0" font-size="11.5">• 专题 Skill 渐进披露（agentskills.io）</text>
+        <rect x="988" y="540" width="282" height="154" rx="10" fill="#1a263b" stroke="#f78166"/>
+        <text x="1129" y="563" text-anchor="middle" fill="#ffa198" font-size="13.5" font-weight="700">确定性风控锁 &amp; 自我视野</text>
+        <text x="1129" y="580" text-anchor="middle" fill="#8ea0bc" font-size="11">autonomy-gates.mjs + self-arch-gateway.mjs</text>
+        <text x="1004" y="602" fill="#d0ddf0" font-size="11.5">• 纯代码 T1/T2/T3 定级（不信模型自报）</text>
+        <text x="1004" y="622" fill="#d0ddf0" font-size="11.5">• 宪法路径黑名单命中转 NEEDS_OWNER</text>
+        <text x="1004" y="642" fill="#d0ddf0" font-size="11.5">• evo_write_mutex 串行锁 + 金丝雀回滚</text>
+        <text x="1004" y="662" fill="#d0ddf0" font-size="11.5">• L0/L1/L2 渐进架构视野（internalOnly）</text>
+        <text x="1004" y="682" fill="#d0ddf0" font-size="11.5">• 专题 Skill 渐进披露（agentskills.io）</text>
 
-        <!-- Layer 2 -> Layer 3 clean orthogonal corridors y=428/436 -->
-        <path d="M 756 404 L 756 428 L 503 428 L 503 482" fill="none" stroke="#56d364" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
-        <path d="M 832 404 L 832 428 L 1129 428 L 1129 482" fill="none" stroke="#a371f7" stroke-width="1.5" marker-end="url(#arrow)"/>
-        <path d="M 1160 404 L 1160 436 L 818 436 L 818 482" fill="none" stroke="#f78166" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowWarn)"/>
+        <!-- Layer 2 -> Layer 3 clean corridors (y=478 / 486 / 494) -->
+        <!-- N2 Cerebellum bus down to Goals, Rhythm, Learning, Self-Arch -->
+        <path d="M 966 360 L 976 360 L 976 478 L 193 478 L 193 538" fill="none" stroke="#39c5cf" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+        <path d="M 976 478 L 503 478 L 503 538" fill="none" stroke="#39c5cf" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+        <!-- Foreman -> Risk/Quota -->
+        <path d="M 640 448 L 640 486 L 1129 486 L 1129 538" fill="none" stroke="#a371f7" stroke-width="1.6" marker-end="url(#arrowPurple)"/>
+        <!-- Outbound Gate violation -> Reflexion Learning -->
+        <path d="M 1133 448 L 1133 494 L 818 494 L 818 538" fill="none" stroke="#f78166" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowWarn)"/>
 
         <!-- LAYER 4: Local Zero-Dependency Storage -->
-        <rect x="30" y="678" width="1260" height="196" rx="12" fill="#101a28" stroke="#2c3e5e" stroke-width="1.5"/>
-        <text x="48" y="702" fill="#79c0ff" font-size="13" font-weight="700">LAYER 4 · 零依赖本地持久化与物理隔离存储（node:sqlite WAL + CJK 2-gram FTS5 + Optional RRF Hybrid Recall）</text>
+        <rect x="30" y="734" width="1260" height="196" rx="12" fill="#101a28" stroke="#2c3e5e" stroke-width="1.5"/>
+        <text x="48" y="758" fill="#79c0ff" font-size="13" font-weight="700">LAYER 4 · 零依赖本地持久化与物理隔离存储（node:sqlite WAL + CJK 2-gram FTS5 + Optional RRF Hybrid Recall）</text>
 
-        <rect x="48" y="720" width="400" height="134" rx="10" fill="#162235" stroke="#3b598a"/>
-        <text x="248" y="743" text-anchor="middle" fill="#e6edf7" font-size="13" font-weight="700">核心运行与知识表（Core &amp; Knowledge）</text>
-        <text x="64" y="767" fill="#9fb3ce" font-size="11.5">• personas（0 预置，支持从零任意创建/归档）</text>
-        <text x="64" y="787" fill="#9fb3ce" font-size="11.5">• goals + methodology_revisions + schedules</text>
-        <text x="64" y="807" fill="#9fb3ce" font-size="11.5">• knowledge_entries（三层 + CJK FTS5 + RRF）</text>
-        <text x="64" y="827" fill="#9fb3ce" font-size="11.5">• board_posts（多人格 / @owner 共享协作板）</text>
+        <rect x="48" y="776" width="400" height="134" rx="10" fill="#162235" stroke="#3b598a"/>
+        <text x="248" y="799" text-anchor="middle" fill="#e6edf7" font-size="13" font-weight="700">核心运行与知识表（Core &amp; Knowledge）</text>
+        <text x="64" y="823" fill="#9fb3ce" font-size="11.5">• personas（0 预置，支持从零任意创建/归档）</text>
+        <text x="64" y="843" fill="#9fb3ce" font-size="11.5">• goals + methodology_revisions + schedules</text>
+        <text x="64" y="863" fill="#9fb3ce" font-size="11.5">• knowledge_entries（三层 + CJK FTS5 + RRF）</text>
+        <text x="64" y="883" fill="#9fb3ce" font-size="11.5">• board_posts（多人格 / @owner 共享协作板）</text>
 
-        <rect x="468" y="720" width="380" height="134" rx="10" fill="#162235" stroke="#d29922"/>
-        <text x="658" y="743" text-anchor="middle" fill="#f2cc60" font-size="13" font-weight="700">学习、校准与任务账本（Learning &amp; Ops）</text>
-        <text x="484" y="767" fill="#c9d6e8" font-size="11.5">• foreman_tasks（异步任务队列 &amp; 人工断点）</text>
-        <text x="484" y="787" fill="#c9d6e8" font-size="11.5">• reflexion_notes（错题本）+ reflections（复盘）</text>
-        <text x="484" y="807" fill="#c9d6e8" font-size="11.5">• hypothesis_cards（预测概率 + Brier 校准分）</text>
-        <text x="484" y="827" fill="#c9d6e8" font-size="11.5">• shared_tools（trial→active）+ settings（账本/配额）</text>
+        <rect x="468" y="776" width="380" height="134" rx="10" fill="#162235" stroke="#d29922"/>
+        <text x="658" y="799" text-anchor="middle" fill="#f2cc60" font-size="13" font-weight="700">学习、校准与任务账本（Learning &amp; Ops）</text>
+        <text x="484" y="823" fill="#c9d6e8" font-size="11.5">• foreman_tasks（异步任务队列 &amp; 人工断点）</text>
+        <text x="484" y="843" fill="#c9d6e8" font-size="11.5">• reflexion_notes（错题本）+ reflections（复盘）</text>
+        <text x="484" y="863" fill="#c9d6e8" font-size="11.5">• hypothesis_cards（预测概率 + Brier 校准分）</text>
+        <text x="484" y="883" fill="#c9d6e8" font-size="11.5">• shared_tools（trial→active）+ settings（账本/配额）</text>
 
-        <rect x="868" y="720" width="402" height="134" rx="10" fill="#2a1921" stroke="#f85149" stroke-width="1.6"/>
-        <text x="1069" y="743" text-anchor="middle" fill="#ffa198" font-size="13" font-weight="700">硬隔离隐私分区（Hard Privacy Partitions）</text>
-        <text x="884" y="767" fill="#f3c5c2" font-size="11.5">• messages [privacy_scope='intimate'] 单向隔离</text>
-        <text x="884" y="787" fill="#f3c5c2" font-size="11.5">• diary_entries [kind='whisper', visibility='kept']</text>
-        <text x="884" y="807" fill="#f3c5c2" font-size="11.5">• peer_impressions [按 peerKey 单人隔离]</text>
-        <text x="884" y="827" fill="#f3c5c2" font-size="11.5">• owner_bond_card [外部频道代码级物理剔除]</text>
+        <rect x="868" y="776" width="402" height="134" rx="10" fill="#2a1921" stroke="#f85149" stroke-width="1.6"/>
+        <text x="1069" y="799" text-anchor="middle" fill="#ffa198" font-size="13" font-weight="700">硬隔离隐私分区（Hard Privacy Partitions）</text>
+        <text x="884" y="823" fill="#f3c5c2" font-size="11.5">• messages [privacy_scope='intimate'] 单向隔离</text>
+        <text x="884" y="843" fill="#f3c5c2" font-size="11.5">• diary_entries [kind='whisper', visibility='kept']</text>
+        <text x="884" y="863" fill="#f3c5c2" font-size="11.5">• peer_impressions [按 peerKey 单人隔离]</text>
+        <text x="884" y="883" fill="#f3c5c2" font-size="11.5">• owner_bond_card [外部频道代码级物理剔除]</text>
 
-        <!-- Layer 3 -> Layer 4 clean vertical/orthogonal connectors in corridor y=664 -->
-        <line x1="193" y1="638" x2="193" y2="718" stroke="#6cb6ff" stroke-width="1.5" marker-end="url(#arrow)"/>
-        <path d="M 503 638 L 503 664 L 560 664 L 560 718" fill="none" stroke="#56d364" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
-        <path d="M 818 638 L 818 664 L 740 664 L 740 718" fill="none" stroke="#f2cc60" stroke-width="1.5" marker-end="url(#arrow)"/>
-        <path d="M 1129 638 L 1129 664 L 1069 664 L 1069 718" fill="none" stroke="#f78166" stroke-width="1.5" marker-end="url(#arrowWarn)"/>
+        <!-- Layer 3 -> Layer 4 clean vertical/orthogonal connectors in corridor y=720 -->
+        <line x1="193" y1="694" x2="193" y2="774" stroke="#6cb6ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M 503 694 L 503 720 L 560 720 L 560 774" fill="none" stroke="#56d364" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+        <path d="M 818 694 L 818 720 L 740 720 L 740 774" fill="none" stroke="#f2cc60" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M 1129 694 L 1129 720 L 1069 720 L 1069 774" fill="none" stroke="#f78166" stroke-width="1.5" marker-end="url(#arrowWarn)"/>
       </svg>
 
       <!-- VIEW 2: GOAL-DRIVEN & SELF-LEARNING FLYWHEEL -->
